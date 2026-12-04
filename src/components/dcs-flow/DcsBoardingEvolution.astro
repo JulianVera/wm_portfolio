@@ -1,0 +1,283 @@
+---
+import { dcsFlowData } from '../../data/dcs-flow';
+import DcsIcon from './DcsIcon.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { intro, territory, usability, quickBoarding } = dcsFlowData.boardingChapter;
+---
+
+<!-- Subsección 10: Mejorando el embarque -->
+<section class="bg-surface border-border relative isolate overflow-hidden border-t py-20 sm:py-24 lg:py-32" aria-labelledby="dcs-emb-title">
+	<div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-72 overflow-hidden opacity-20" aria-hidden="true">
+		<img
+			src={`${base}/${intro.bgImage}`}
+			alt=""
+			width="1024"
+			height="552"
+			loading="lazy"
+			decoding="async"
+			class="h-full w-full object-cover object-center"
+		/>
+		<div class="absolute inset-0 bg-gradient-to-b from-transparent to-surface"></div>
+	</div>
+
+	<div class="site-container">
+		<header class="max-w-[54ch]">
+			<p class="text-accent-strong font-mono text-xs font-bold tracking-[0.16em] uppercase sm:text-sm">
+				Módulo de embarque
+			</p>
+			<h2
+				id="dcs-emb-title"
+				class="text-primary mt-3 text-[clamp(2.3rem,5vw,4rem)] leading-[0.98] font-extrabold tracking-[-0.055em]"
+			>
+				{intro.title}
+			</h2>
+			<p class="text-secondary mt-4 text-lg leading-relaxed">
+				{intro.lead}
+			</p>
+		</header>
+
+		<div class="mt-12 grid grid-cols-1 gap-8 lg:mt-16 lg:grid-cols-12 lg:items-center lg:gap-12">
+			<div class="space-y-4 lg:col-span-5">
+				<h3 class="text-primary text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.06] font-extrabold tracking-[-0.045em]">
+					{intro.subTitle}
+				</h3>
+				<p class="text-secondary text-base leading-relaxed sm:text-lg">
+					{intro.body}
+				</p>
+			</div>
+
+			<figure class="border-border overflow-hidden rounded-[1.5rem] border bg-[#141218] lg:col-span-7">
+				<video
+					class="aspect-video w-full object-cover"
+					width="1152"
+					height="648"
+					data-deferred-video
+					data-autoplay
+					muted
+					loop
+					playsinline
+					preload="none"
+					poster={`${base}/${intro.poster}`}
+					disablepictureinpicture
+					aria-label={intro.videoAriaLabel}
+				>
+					<source data-src={`${base}/${intro.video}`} type="video/mp4" />
+				</video>
+			</figure>
+		</div>
+
+		<div class="mt-16 border-t border-border pt-12 lg:mt-20 lg:pt-16">
+			<div class="max-w-[52ch]">
+				<h3 class="text-primary text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.06] font-extrabold tracking-[-0.045em]">
+					{intro.accessTitle}
+				</h3>
+				<p class="text-secondary mt-3 text-base leading-relaxed sm:text-lg">
+					{intro.accessLead}
+				</p>
+			</div>
+
+			<ol class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3" aria-label="Etapas para validar con agentes reales">
+				{
+					intro.steps.map((step, index) => (
+						<li class="border-border flex flex-col justify-between rounded-[1.5rem] border bg-white p-5">
+							<div>
+								<div class="flex items-center justify-between gap-2">
+									<span class="text-accent-strong font-mono text-xs font-bold tracking-[0.1em] uppercase">
+										Paso 0{index + 1}
+									</span>
+									{index < intro.steps.length - 1 && (
+										<span class="text-secondary hidden md:inline-flex" aria-hidden="true">
+											<DcsIcon name="arrow_right" size={16} />
+										</span>
+									)}
+								</div>
+								<div class="border-border/80 mt-4 overflow-hidden rounded-xl border bg-background">
+									<img
+										src={`${base}/${step.image}`}
+										alt=""
+										width="1024"
+										height="620"
+										loading="lazy"
+										decoding="async"
+										class="aspect-[16/10] w-full object-cover"
+									/>
+								</div>
+							</div>
+							<p class="text-primary mt-5 text-base leading-relaxed font-semibold">{step.text}</p>
+						</li>
+					))
+				}
+			</ol>
+		</div>
+	</div>
+</section>
+
+<!-- Subsección 11: Realidades operativas del país -->
+<section class="border-border border-t bg-white py-20 sm:py-24 lg:py-32" aria-labelledby="dcs-terr-title">
+	<div class="site-container">
+		<header class="max-w-[52ch]">
+			<p class="text-accent-strong font-mono text-xs font-bold tracking-[0.16em] uppercase sm:text-sm">
+				Alcance federal
+			</p>
+			<h2
+				id="dcs-terr-title"
+				class="text-primary mt-3 text-[clamp(2.2rem,4.5vw,3.5rem)] leading-[1.02] font-extrabold tracking-[-0.055em]"
+			>
+				{territory.title}
+			</h2>
+			<p class="text-secondary mt-4 text-base leading-relaxed sm:text-lg">
+				{territory.lead}
+			</p>
+		</header>
+
+		<div class="mt-12 grid grid-cols-1 gap-8 lg:mt-16 lg:grid-cols-12 lg:items-center">
+			<div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-7">
+				{
+					territory.airports.map((airport) => (
+						<article class="border-border bg-background overflow-hidden rounded-[1.5rem] border">
+							<img
+								src={`${base}/${airport.image}`}
+								alt={airport.alt}
+								width="1024"
+								height="768"
+								loading="lazy"
+								decoding="async"
+								class="aspect-[16/10] w-full object-cover"
+							/>
+							<div class="p-5">
+								<p class="text-primary flex items-center gap-2 text-base font-extrabold">
+									<span class="text-accent-strong inline-flex">
+										<DcsIcon name="pin" size={17} />
+									</span>
+									<span>{airport.code} · {airport.city}</span>
+								</p>
+								<ul class="text-secondary mt-3 space-y-1.5 text-sm leading-relaxed">
+									{airport.highlights.map((item) => (
+										<li class="flex items-start gap-2">
+											<span class="bg-accent mt-2 h-1.5 w-1.5 shrink-0 rounded-full" aria-hidden="true" />
+											<span>{item}</span>
+										</li>
+									))}
+								</ul>
+							</div>
+						</article>
+					))
+				}
+			</div>
+
+			<figure class="border-border bg-warm/45 relative mx-auto w-full max-w-[28rem] overflow-hidden rounded-[1.75rem] border p-4 lg:col-span-5">
+				<div class="relative w-full">
+					<img
+						src={`${base}/${territory.mapImage}`}
+						alt={territory.mapAlt}
+						width="768"
+						height="850"
+						loading="lazy"
+						decoding="async"
+						class="h-auto w-full"
+					/>
+					{
+						territory.airports.map((airport) => (
+							<div
+								class="border-border/80 absolute z-10 flex -translate-x-[10%] -translate-y-1/2 items-center gap-1.5 rounded-full border bg-white py-1 pr-2.5 pl-1.5 shadow-md"
+								style={`top: ${airport.pinTop}; left: ${airport.pinLeft};`}
+								aria-hidden="true"
+							>
+								<span class="bg-accent-strong flex h-6 w-6 items-center justify-center rounded-full text-white">
+									<DcsIcon name="pin" size={13} />
+								</span>
+								<span class="text-secondary text-[0.7rem] leading-tight">
+									<strong class="text-primary block text-[0.74rem] font-extrabold">{airport.code}</strong>
+									{airport.city}
+								</span>
+							</div>
+						))
+					}
+				</div>
+			</figure>
+		</div>
+	</div>
+</section>
+
+<!-- Subsección 12: Pruebas de usabilidad -->
+<section class="bg-warm border-border border-t py-20 sm:py-24 lg:py-28" aria-labelledby="dcs-usa-title">
+	<div class="site-container grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+		<div class="space-y-4 lg:col-span-5">
+			<p class="text-accent-strong font-mono text-xs font-bold tracking-[0.16em] uppercase sm:text-sm">
+				Validación con usuarios
+			</p>
+			<h2
+				id="dcs-usa-title"
+				class="text-primary text-[clamp(2.1rem,4.2vw,3.3rem)] leading-[1.02] font-extrabold tracking-[-0.055em]"
+			>
+				{usability.title}
+			</h2>
+			<p class="text-secondary text-base leading-relaxed sm:text-lg">
+				{usability.lead}
+			</p>
+		</div>
+
+		<figure class="border-border overflow-hidden rounded-[1.5rem] border bg-white p-2 lg:col-span-7">
+			<img
+				src={`${base}/${usability.image}`}
+				alt={usability.alt}
+				width="1024"
+				height="682"
+				loading="lazy"
+				decoding="async"
+				class="aspect-[3/2] w-full rounded-xl object-cover"
+			/>
+		</figure>
+	</div>
+</section>
+
+<!-- Subsección 13: Quick Boarding -->
+<section class="bg-background border-border border-t py-20 sm:py-24 lg:py-32" aria-labelledby="dcs-qb-title">
+	<div class="site-container">
+		<div class="border-border grid grid-cols-1 gap-8 rounded-[2rem] border bg-white p-6 sm:p-10 lg:grid-cols-12 lg:items-center lg:gap-10">
+			<div class="lg:col-span-5">
+				<p class="text-accent-strong font-mono text-xs font-bold tracking-[0.16em] uppercase sm:text-sm">
+					Resultados del discovery
+				</p>
+				<h2
+					id="dcs-qb-title"
+					class="text-primary mt-3 text-[clamp(2.1rem,4vw,3.2rem)] leading-[1.02] font-extrabold tracking-[-0.055em]"
+				>
+					{quickBoarding.title}
+				</h2>
+				<p class="text-secondary mt-4 text-base leading-relaxed sm:text-lg">
+					{quickBoarding.lead}
+				</p>
+
+				<p class="text-primary mt-7 font-mono text-xs font-bold tracking-[0.12em] uppercase">
+					{quickBoarding.impactTitle}
+				</p>
+				<ul class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+					{
+						quickBoarding.improvements.map((item) => (
+							<li class="border-border bg-background flex items-center gap-3 rounded-xl border px-3.5 py-3">
+								<span class="bg-warm text-accent-strong flex h-8 w-8 shrink-0 items-center justify-center rounded-lg">
+									<DcsIcon name={item.icon} size={17} />
+								</span>
+								<strong class="text-primary text-sm font-bold">{item.label}</strong>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+
+			<figure class="border-border bg-surface overflow-hidden rounded-[1.5rem] border p-2 lg:col-span-7">
+				<img
+					src={`${base}/${quickBoarding.laptopImage}`}
+					alt={quickBoarding.laptopAlt}
+					width="1024"
+					height="768"
+					loading="lazy"
+					decoding="async"
+					class="aspect-[4/3] w-full rounded-xl object-cover"
+				/>
+			</figure>
+		</div>
+	</div>
+</section>

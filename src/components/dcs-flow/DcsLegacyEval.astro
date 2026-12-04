@@ -1,0 +1,103 @@
+---
+import { dcsFlowData } from '../../data/dcs-flow';
+import DcsIcon from './DcsIcon.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { legacyEval } = dcsFlowData;
+---
+
+<section class="bg-surface border-border relative isolate overflow-hidden border-t py-20 sm:py-24 lg:py-32" aria-labelledby="dcs-start-title">
+	<div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-80 overflow-hidden opacity-25" aria-hidden="true">
+		<img
+			src={`${base}/${legacyEval.bgImage}`}
+			alt=""
+			width="1024"
+			height="546"
+			loading="lazy"
+			decoding="async"
+			class="h-full w-full object-cover object-center"
+		/>
+		<div class="absolute inset-0 bg-gradient-to-b from-transparent via-surface/70 to-surface"></div>
+	</div>
+
+	<div class="site-container">
+		<div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+			<header class="lg:col-span-5">
+				<p class="text-accent-strong font-mono text-xs font-bold tracking-[0.16em] uppercase sm:text-sm">
+					Punto de partida
+				</p>
+				<h2
+					id="dcs-start-title"
+					class="text-primary mt-3 text-[clamp(2.2rem,4.5vw,3.5rem)] leading-[1.02] font-extrabold tracking-[-0.055em]"
+				>
+					{legacyEval.titlePrefix} <span class="text-accent-strong block">{legacyEval.titleHighlight}</span>
+				</h2>
+				<p class="text-secondary mt-5 text-base leading-relaxed sm:text-lg">
+					{legacyEval.lead}
+				</p>
+			</header>
+
+			<figure class="lg:col-span-7">
+				<div class="border-border overflow-hidden rounded-[1.5rem] border bg-white p-2 shadow-sm">
+					<img
+						src={`${base}/${legacyEval.windowImage}`}
+						alt={legacyEval.windowAlt}
+						width="767"
+						height="388"
+						loading="lazy"
+						decoding="async"
+						class="w-full rounded-xl object-cover"
+					/>
+				</div>
+				<figcaption class="text-secondary mt-3 font-mono text-xs leading-relaxed">
+					{legacyEval.windowCaption}
+				</figcaption>
+			</figure>
+		</div>
+
+		<div class="border-border mt-14 rounded-[1.75rem] border bg-white p-6 sm:p-10 lg:mt-16">
+			<div class="max-w-[54ch]">
+				<h3 class="text-primary text-2xl font-extrabold tracking-[-0.04em] sm:text-3xl">
+					{legacyEval.processTitle}
+				</h3>
+				<p class="text-secondary mt-3 text-base leading-relaxed sm:text-lg">
+					{legacyEval.processLead}
+				</p>
+			</div>
+
+			<div class="dcs-legacy-flow bg-surface/75 border-border mt-8 flex flex-col items-center justify-between gap-5 rounded-2xl border p-6 sm:flex-row sm:px-8 sm:py-8" data-dcs-flow>
+				<div class="border-border flex items-center gap-3 rounded-full border bg-white px-4 py-2.5 shadow-xs">
+					<span class="bg-warm text-accent-strong flex h-9 w-9 items-center justify-center rounded-full">
+						<DcsIcon name="person" size={18} />
+					</span>
+					<span class="text-primary text-sm font-bold sm:text-base">{legacyEval.flowStart}</span>
+				</div>
+
+				<div class="flex flex-1 flex-col items-center gap-2 sm:flex-row sm:justify-center sm:gap-3" aria-hidden="true">
+					<div class="flex items-center gap-2">
+						<span class="dcs-legacy-step h-2.5 w-2.5 rounded-full bg-border transition-colors duration-300" data-flow-dot></span>
+						<span class="dcs-legacy-step h-2.5 w-2.5 rounded-full bg-border transition-colors duration-300" data-flow-dot></span>
+						<span class="dcs-legacy-step h-2.5 w-2.5 rounded-full bg-border transition-colors duration-300" data-flow-dot></span>
+						<span class="dcs-legacy-step h-2.5 w-2.5 rounded-full bg-border transition-colors duration-300" data-flow-dot></span>
+						<span class="dcs-legacy-step h-2.5 w-2.5 rounded-full bg-border transition-colors duration-300" data-flow-dot></span>
+					</div>
+					<span class="bg-accent-strong text-white inline-flex min-w-[4.75rem] items-center justify-center rounded-full px-3 py-1 font-mono text-xs font-bold tabular-nums">
+						<span data-flow-count>8–12</span>&nbsp;clics
+					</span>
+					<DcsIcon name="arrow_right" size={18} class="text-secondary hidden sm:block" />
+				</div>
+
+				<div class="border-border flex items-center gap-3 rounded-full border bg-white px-4 py-2.5 shadow-xs">
+					<span class="bg-primary text-white flex h-9 w-9 items-center justify-center rounded-full">
+						<DcsIcon name="luggage" size={18} />
+					</span>
+					<span class="text-primary text-sm font-bold sm:text-base">{legacyEval.flowEnd}</span>
+				</div>
+			</div>
+
+			<p class="text-secondary mt-6 max-w-[66ch] text-base leading-relaxed">
+				{legacyEval.processNote}
+			</p>
+		</div>
+	</div>
+</section>

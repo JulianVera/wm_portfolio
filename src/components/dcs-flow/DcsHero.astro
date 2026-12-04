@@ -1,0 +1,87 @@
+---
+import { dcsFlowData } from '../../data/dcs-flow';
+import DcsIcon from './DcsIcon.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { hero } = dcsFlowData;
+---
+
+<section
+	class="dcs-hero relative isolate flex min-h-[min(92vh,54rem)] items-end overflow-hidden bg-[#141218] pt-[calc(88px+3rem)] pb-14 sm:pb-20 lg:pb-24"
+	aria-labelledby="dcs-hero-title"
+>
+	<picture class="pointer-events-none absolute inset-0 -z-20 h-full w-full" aria-hidden="true">
+		<source media="(max-width: 1023px)" srcset={`${base}/${hero.mobileImage}`} width="474" height="1024" />
+		<img
+			src={`${base}/${hero.desktopImage}`}
+			alt=""
+			width="1024"
+			height="640"
+			loading="eager"
+			fetchpriority="high"
+			decoding="async"
+			class="h-full w-full object-cover object-center"
+		/>
+	</picture>
+
+	<div class="dcs-hero__scrim pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+
+	<div class="site-container relative z-10 w-full">
+		<nav aria-label="Ruta de navegación" class="mb-6 flex flex-wrap items-center gap-2 text-xs font-semibold tracking-[0.08em] text-white/75 uppercase sm:text-sm">
+			<a href={`${base}/`} class="focus-ring rounded-sm transition-colors hover:text-white">Inicio</a>
+			<span aria-hidden="true" class="text-white/45">/</span>
+			<a href={`${base}/proyectos`} class="focus-ring rounded-sm transition-colors hover:text-white">Proyectos</a>
+			<span aria-hidden="true" class="text-white/45">/</span>
+			<span class="text-accent" aria-current="page">{hero.breadcrumbCurrent}</span>
+		</nav>
+
+		<div class="max-w-[54rem]">
+			<p class="text-accent font-mono text-xs font-bold tracking-[0.16em] uppercase sm:text-sm">
+				{hero.eyebrow}
+			</p>
+
+			<h1
+				id="dcs-hero-title"
+				class="mt-4 text-[clamp(2.5rem,6.2vw,4.75rem)] leading-[0.98] font-extrabold tracking-[-0.055em] text-white"
+			>
+				<span class="block">{hero.titleLine1}</span>
+				<span class="block">
+					{hero.titleLine2Prefix}<em class="text-accent font-extrabold not-italic">{hero.titleHighlight}</em>.
+				</span>
+			</h1>
+
+			<p class="mt-6 max-w-[52ch] text-base leading-relaxed text-white/85 sm:text-xl">
+				{hero.subtitle}
+			</p>
+		</div>
+
+		<div class="mt-10 flex flex-col gap-8 border-t border-white/15 pt-8 lg:mt-12 lg:flex-row lg:items-end lg:justify-between">
+			<dl class="grid grid-cols-2 gap-x-8 gap-y-5 sm:grid-cols-4">
+				{
+					hero.meta.map((item) => (
+						<div>
+							<dt class="font-mono text-xs font-semibold tracking-[0.1em] text-white/60 uppercase">{item.label}</dt>
+							<dd class="mt-1.5 text-sm font-bold text-white sm:text-base">{item.value}</dd>
+						</div>
+					))
+				}
+			</dl>
+
+			<a
+				href="#dcs-caso"
+				class="focus-ring inline-flex min-h-12 w-fit items-center gap-3 rounded-xl bg-white px-6 py-3 text-sm font-bold text-[#171717] transition-colors hover:bg-[#f2e5dc] sm:text-base"
+			>
+				<span>{hero.ctaLabel}</span>
+				<DcsIcon name="arrow_down" size={18} />
+			</a>
+		</div>
+	</div>
+</section>
+
+<style>
+	.dcs-hero__scrim {
+		background:
+			linear-gradient(180deg, rgba(16, 14, 20, 0.52) 0%, rgba(16, 14, 20, 0.42) 38%, rgba(16, 14, 20, 0.88) 100%),
+			linear-gradient(90deg, rgba(16, 14, 20, 0.78) 0%, rgba(16, 14, 20, 0.35) 55%, rgba(16, 14, 20, 0.15) 100%);
+	}
+</style>

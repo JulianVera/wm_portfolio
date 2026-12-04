@@ -27,6 +27,26 @@ export interface Project {
 
 export const projects: Project[] = [
 	{
+		id: 'dcs-flow-title',
+		slug: 'dcs-flow',
+		title: 'DCS Flow',
+		category: 'Enterprise · Operación Aeroportuaria',
+		filterCategory: 'Travel Tech',
+		description:
+			'Evolución de herramientas legacy de check-in y embarque hacia una plataforma unificada, co-diseñada a partir de investigación en campo y validación con agentes reales.',
+		metrics: [
+			{ value: '10–30 s', label: 'Check-in por pasajero' },
+			{ value: '6×', label: 'Capacidad por hora' },
+		],
+		tags: ['Product Design', 'UX Research', 'Architecture'],
+		backgroundImage: 'projects/dcs-flow/dcs-hero-hall.webp',
+		backgroundPosition: 'center center',
+		status: 'published',
+		statusLabel: 'Caso publicado',
+		href: 'proyectos/dcs-flow',
+		featured: true,
+	},
+	{
 		id: 'kiu-booking-title',
 		slug: 'kiu-booking-ecommerce',
 		title: 'KIU Booking & E-commerce',
@@ -42,7 +62,6 @@ export const projects: Project[] = [
 		backgroundPosition: 'right center',
 		status: 'coming-soon',
 		statusLabel: 'Caso en preparación',
-		featured: true,
 	},
 	{
 		id: 'aa2000-title',

@@ -1,0 +1,341 @@
+---
+import { dcsFlowData } from '../../data/dcs-flow';
+import DcsIcon from './DcsIcon.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { intro, research, interviews, prototype } = dcsFlowData.mobileChapter;
+---
+
+<!-- Subsección 6: Check-in Mobile -->
+<section class="bg-background border-border relative isolate overflow-hidden border-t py-20 sm:py-24 lg:py-32" aria-labelledby="dcs-resp-title">
+	<div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-72 overflow-hidden opacity-20" aria-hidden="true">
+		<img
+			src={`${base}/${intro.bgImage}`}
+			alt=""
+			width="1024"
+			height="572"
+			loading="lazy"
+			decoding="async"
+			class="h-full w-full object-cover object-center"
+		/>
+		<div class="absolute inset-0 bg-gradient-to-b from-transparent to-background"></div>
+	</div>
+
+	<div class="site-container">
+		<header class="max-w-[54ch]">
+			<p class="text-accent-strong font-mono text-xs font-bold tracking-[0.16em] uppercase sm:text-sm">
+				Expansión móvil
+			</p>
+			<h2
+				id="dcs-resp-title"
+				class="text-primary mt-3 text-[clamp(2.3rem,5vw,4rem)] leading-[0.98] font-extrabold tracking-[-0.055em]"
+			>
+				{intro.title}
+			</h2>
+			<p class="text-secondary mt-4 text-lg leading-relaxed">
+				{intro.lead}
+			</p>
+		</header>
+
+		<div class="mt-12 grid grid-cols-1 gap-8 lg:mt-16 lg:grid-cols-12 lg:items-center lg:gap-12">
+			<div class="space-y-4 lg:col-span-5">
+				<h3 class="text-primary text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.06] font-extrabold tracking-[-0.045em]">
+					{intro.subTitle}
+				</h3>
+				<p class="text-secondary text-base leading-relaxed sm:text-lg">
+					{intro.body}
+				</p>
+			</div>
+
+			<figure class="border-border overflow-hidden rounded-[1.5rem] border bg-[#141218] lg:col-span-7">
+				<video
+					class="aspect-video w-full object-cover"
+					width="1280"
+					height="720"
+					data-deferred-video
+					data-autoplay
+					muted
+					loop
+					playsinline
+					preload="none"
+					poster={`${base}/${intro.poster}`}
+					disablepictureinpicture
+					aria-label={intro.videoAriaLabel}
+				>
+					<source data-src={`${base}/${intro.video}`} type="video/mp4" />
+				</video>
+			</figure>
+		</div>
+	</div>
+</section>
+
+<!-- Subsección 7: Adaptando la investigación -->
+<section class="border-border border-t bg-white py-20 sm:py-24 lg:py-32" aria-labelledby="dcs-mres-title">
+	<div class="site-container">
+		<header class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+			<div class="lg:col-span-6">
+				<p class="text-accent-strong font-mono text-xs font-bold tracking-[0.16em] uppercase sm:text-sm">
+					Estrategia de investigación
+				</p>
+				<h2
+					id="dcs-mres-title"
+					class="text-primary mt-3 text-[clamp(2rem,4.2vw,3.25rem)] leading-[1.02] font-extrabold tracking-[-0.055em]"
+				>
+					{research.title}
+				</h2>
+			</div>
+			<p class="text-secondary text-base leading-relaxed sm:text-lg lg:col-span-6">
+				{research.lead}
+			</p>
+		</header>
+
+		<div class="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
+			<article class="border-border bg-background overflow-hidden rounded-[1.75rem] border p-6">
+				<p class="text-secondary font-mono text-xs font-semibold tracking-[0.1em] uppercase">{research.fsc.kicker}</p>
+				<h3 class="text-primary mt-1.5 text-2xl font-extrabold tracking-[-0.04em]">{research.fsc.title}</h3>
+				<figure class="border-border mt-5 overflow-hidden rounded-2xl border bg-[#141218]">
+					<video
+						class="aspect-[1280/686] w-full object-cover"
+						width="1280"
+						height="686"
+						data-deferred-video
+						data-autoplay
+						muted
+						loop
+						playsinline
+						preload="none"
+						poster={`${base}/${research.fsc.poster}`}
+						disablepictureinpicture
+						aria-label={research.fsc.ariaLabel}
+					>
+						<source data-src={`${base}/${research.fsc.video}`} type="video/mp4" />
+					</video>
+				</figure>
+			</article>
+
+			<article class="border-border bg-background overflow-hidden rounded-[1.75rem] border p-6">
+				<p class="text-accent-strong font-mono text-xs font-semibold tracking-[0.1em] uppercase">{research.lcc.kicker}</p>
+				<h3 class="text-primary mt-1.5 text-2xl font-extrabold tracking-[-0.04em]">{research.lcc.title}</h3>
+				<figure class="border-border mt-5 overflow-hidden rounded-2xl border bg-[#141218]">
+					<video
+						class="aspect-[1280/686] w-full object-cover"
+						width="1280"
+						height="686"
+						data-deferred-video
+						data-autoplay
+						muted
+						loop
+						playsinline
+						preload="none"
+						poster={`${base}/${research.lcc.poster}`}
+						disablepictureinpicture
+						aria-label={research.lcc.ariaLabel}
+					>
+						<source data-src={`${base}/${research.lcc.video}`} type="video/mp4" />
+					</video>
+				</figure>
+			</article>
+		</div>
+
+		<div class="border-border bg-surface/65 mt-8 rounded-[1.75rem] border p-6 sm:p-8">
+			<p class="text-primary font-mono text-xs font-bold tracking-[0.14em] uppercase sm:text-sm">
+				{research.tradeoffTitle}
+			</p>
+			<ul class="mt-5 divide-y divide-border" aria-label="Comparación entre perfil Full Service evaluado y perfil objetivo Low Cost">
+				{
+					research.rows.map((row) => (
+						<li
+							class:list={[
+								'grid grid-cols-3 items-center gap-4 py-4 text-sm sm:text-base',
+								row.highlight && 'bg-warm -mx-4 rounded-xl px-4 font-bold',
+							]}
+						>
+							<span class="text-primary font-bold">{row.fscValue}</span>
+							<span class="text-secondary text-center font-mono text-xs tracking-[0.08em] uppercase">{row.dimension}</span>
+							<span class:list={['text-right font-bold', row.highlight ? 'text-accent-strong' : 'text-primary']}>
+								{row.lccValue}
+							</span>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</div>
+</section>
+
+<!-- Subsección 8: Entrevistas en profundidad -->
+<section class="bg-surface border-border border-t py-20 sm:py-24 lg:py-32" aria-labelledby="dcs-int-title">
+	<div class="site-container">
+		<div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+			<div class="space-y-5 lg:col-span-5">
+				<p class="text-accent-strong font-mono text-xs font-bold tracking-[0.16em] uppercase sm:text-sm">
+					Investigación cualitativa
+				</p>
+				<h2
+					id="dcs-int-title"
+					class="text-primary text-[clamp(2.1rem,4.2vw,3.3rem)] leading-[1.02] font-extrabold tracking-[-0.055em]"
+				>
+					{interviews.title}
+				</h2>
+				{
+					interviews.paragraphs.map((paragraph) => (
+						<p class="text-secondary text-base leading-relaxed sm:text-lg">{paragraph}</p>
+					))
+				}
+			</div>
+
+			<div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-7">
+				<figure class="border-border overflow-hidden rounded-[1.5rem] border bg-white p-2">
+					<img
+						src={`${base}/${interviews.meetImage}`}
+						alt={interviews.meetAlt}
+						width="1024"
+						height="768"
+						loading="lazy"
+						decoding="async"
+						class="aspect-[4/3] w-full rounded-xl object-cover"
+					/>
+				</figure>
+				<figure class="border-border overflow-hidden rounded-[1.5rem] border bg-white p-2">
+					<img
+						src={`${base}/${interviews.boardImage}`}
+						alt={interviews.boardAlt}
+						width="1024"
+						height="768"
+						loading="lazy"
+						decoding="async"
+						class="aspect-[4/3] w-full rounded-xl object-cover"
+					/>
+				</figure>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- Subsección 9: Propuesta Mobile e interacción -->
+<section class="bg-background border-border border-t py-20 sm:py-24 lg:py-32" aria-labelledby="dcs-mob-title">
+	<div class="site-container">
+		<header class="max-w-[46rem]">
+			<p class="text-accent-strong font-mono text-xs font-bold tracking-[0.16em] uppercase sm:text-sm">
+				Propuesta de diseño
+			</p>
+			<h2
+				id="dcs-mob-title"
+				class="text-primary mt-3 text-[clamp(2.2rem,4.5vw,3.5rem)] leading-[1.02] font-extrabold tracking-[-0.055em]"
+			>
+				{prototype.title}
+			</h2>
+		</header>
+
+		<div class="mt-12 grid grid-cols-1 gap-8 lg:mt-16 lg:grid-cols-12 lg:items-center">
+			<!-- Pilares -->
+			<aside class="lg:col-span-4" aria-label="Principios del flujo móvil">
+				<ul class="space-y-4">
+					{
+						prototype.pillars.map((pillar) => (
+							<li class="border-border rounded-2xl border bg-white p-5">
+								<div class="flex items-center gap-3">
+									<span class="bg-warm text-accent-strong flex h-10 w-10 shrink-0 items-center justify-center rounded-xl">
+										<DcsIcon name={pillar.icon} size={20} />
+									</span>
+									<h3 class="text-primary text-lg font-extrabold tracking-[-0.03em]">{pillar.title}</h3>
+								</div>
+								<p class="text-secondary mt-3 text-sm leading-relaxed sm:text-base">{pillar.description}</p>
+							</li>
+						))
+					}
+				</ul>
+			</aside>
+
+			<!-- Mockup interactivo de dispositivo -->
+			<div class="flex justify-center lg:col-span-4">
+				<article
+					class="border-border w-full max-w-[20.5rem] rounded-[2.4rem] border-4 bg-[#171717] p-3 shadow-xl"
+					aria-label="Prototipo interactivo representativo de Check-in Mobile"
+					data-mobile-mock
+					data-initial-checked={prototype.mock.initialChecked}
+					data-total-pax={prototype.mock.totalPassengers}
+				>
+					<div class="overflow-hidden rounded-[1.85rem] bg-[#faf8f5]">
+						<header class="flex items-center justify-between bg-[#171717] px-4 py-3.5 text-white">
+							<div class="flex items-center gap-2">
+								<span class="text-accent"><DcsIcon name="flight" size={18} /></span>
+								<strong class="text-sm font-extrabold tracking-tight">{prototype.mock.flightCode}</strong>
+							</div>
+							<span class="rounded-full bg-amber-400/20 px-2.5 py-0.5 text-[0.7rem] font-bold text-amber-200">
+								{prototype.mock.badge}
+							</span>
+						</header>
+
+						<div class="p-4">
+							<div class="border-border flex items-center justify-between rounded-xl border bg-white px-3.5 py-2.5">
+								<span class="text-secondary font-mono text-xs font-semibold uppercase">
+									{prototype.mock.stdLabel} <strong class="text-primary ml-1 text-sm">{prototype.mock.stdTime}</strong>
+								</span>
+								<span class="text-primary font-mono text-xs font-bold">
+									{prototype.mock.progressLabel}{' '}
+									<b class="text-accent-strong" data-mock-counter>
+										{prototype.mock.initialChecked} / {prototype.mock.totalPassengers}
+									</b>
+								</span>
+							</div>
+
+							<div class="border-border mt-3 flex items-center gap-2 rounded-xl border bg-white px-3 py-2 text-xs text-secondary">
+								<DcsIcon name="search" size={15} />
+								<span>{prototype.mock.searchPlaceholder}</span>
+							</div>
+
+							<ul class="mt-3 space-y-2.5">
+								{
+									prototype.mock.passengers.map((pax) => (
+										<li class="border-border flex items-center justify-between gap-2 rounded-xl border bg-white px-3 py-2.5">
+											<div class="min-w-0">
+												<p class="text-primary truncate text-xs font-bold">{pax.name}</p>
+												<p class="text-secondary truncate text-[0.7rem]">{pax.seat}</p>
+											</div>
+											{pax.status === 'ready' ? (
+												<button
+													type="button"
+													data-quick-check-btn
+													data-checked="false"
+													class="focus-ring bg-primary hover:bg-career shrink-0 cursor-pointer rounded-full px-3 py-1.5 text-[0.7rem] font-bold text-white transition-colors"
+												>
+													Quick Check
+												</button>
+											) : (
+												<span class="bg-surface text-secondary shrink-0 rounded-full px-2.5 py-1 text-[0.68rem] font-semibold">
+													Pendiente
+												</span>
+											)}
+										</li>
+									))
+								}
+							</ul>
+						</div>
+					</div>
+				</article>
+			</div>
+
+			<!-- Capacidades -->
+			<aside class="lg:col-span-4" aria-label={prototype.featuresTitle}>
+				<div class="border-border bg-surface rounded-[1.75rem] border p-6 sm:p-7">
+					<p class="text-secondary font-mono text-xs font-bold tracking-[0.14em] uppercase">
+						{prototype.featuresTitle}
+					</p>
+					<ul class="mt-5 space-y-3.5">
+						{
+							prototype.features.map((feature) => (
+								<li class="border-border flex items-center gap-4 rounded-xl border bg-white px-4 py-3.5">
+									<span class="bg-primary text-white flex h-9 w-9 shrink-0 items-center justify-center rounded-lg">
+										<DcsIcon name={feature.icon} size={18} />
+									</span>
+									<strong class="text-primary text-base font-bold">{feature.label}</strong>
+								</li>
+							))
+						}
+					</ul>
+				</div>
+			</aside>
+		</div>
+	</div>
+</section>

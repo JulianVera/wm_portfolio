@@ -1,0 +1,152 @@
+---
+import Contact from '../../components/Contact.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import DcsBoardingEvolution from '../../components/dcs-flow/DcsBoardingEvolution.astro';
+import DcsContext from '../../components/dcs-flow/DcsContext.astro';
+import DcsFieldDiscovery from '../../components/dcs-flow/DcsFieldDiscovery.astro';
+import DcsHero from '../../components/dcs-flow/DcsHero.astro';
+import DcsIcon from '../../components/dcs-flow/DcsIcon.astro';
+import DcsLegacyEval from '../../components/dcs-flow/DcsLegacyEval.astro';
+import DcsMobileJourney from '../../components/dcs-flow/DcsMobileJourney.astro';
+import DcsPlatformChapter from '../../components/dcs-flow/DcsPlatformChapter.astro';
+import DcsQuickCheckin from '../../components/dcs-flow/DcsQuickCheckin.astro';
+import { dcsFlowData } from '../../data/dcs-flow';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<BaseLayout title={dcsFlowData.seo.title} description={dcsFlowData.seo.description}>
+	<Header />
+	<main id="main-content">
+		<DcsHero />
+		<DcsContext />
+		<DcsLegacyEval />
+		<DcsFieldDiscovery />
+		<DcsQuickCheckin />
+		<DcsMobileJourney />
+		<DcsBoardingEvolution />
+		<DcsPlatformChapter />
+
+		<nav class="bg-surface border-border border-t py-10" aria-label="Navegación del caso">
+			<div class="site-container flex flex-wrap items-center justify-between gap-4">
+				<a
+					href={`${base}/proyectos`}
+					class="focus-ring border-border text-primary hover:border-primary inline-flex min-h-11 items-center gap-2.5 rounded-xl border bg-white px-5 py-2.5 text-sm font-bold transition-colors"
+				>
+					<span>← Todos los proyectos</span>
+				</a>
+				<a
+					href={`${base}/`}
+					class="focus-ring text-secondary hover:text-primary inline-flex min-h-11 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors"
+				>
+					<span>Volver al inicio</span>
+					<DcsIcon name="arrow_right" size={16} />
+				</a>
+			</div>
+		</nav>
+
+		<Contact />
+	</main>
+	<Footer />
+</BaseLayout>
+
+<script>
+	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	// Carga y reproducción diferida de videos cuando ingresan al viewport
+	const deferredVideos = document.querySelectorAll<HTMLVideoElement>('video[data-deferred-video]');
+	if (deferredVideos.length > 0 && 'IntersectionObserver' in window) {
+		const loadVideoSource = (video: HTMLVideoElement) => {
+			const sources = video.querySelectorAll<HTMLSourceElement>('source[data-src]');
+			let changed = false;
+			sources.forEach((source) => {
+				if (!source.src && source.dataset.src) {
+					source.src = source.dataset.src;
+					changed = true;
+				}
+			});
+			if (changed) {
+				video.load();
+			}
+		};
+
+		const videoObserver = new IntersectionObserver(
+			(entries) => {
+				entries.forEach((entry) => {
+					const video = entry.target as HTMLVideoElement;
+					if (entry.isIntersecting) {
+						loadVideoSource(video);
+						if (!reducedMotion && video.hasAttribute('data-autoplay')) {
+							video.play().catch(() => {});
+						}
+					} else {
+						video.pause();
+					}
+				});
+			},
+			{ rootMargin: '220px 0px' },
+		);
+
+		deferredVideos.forEach((video) => videoObserver.observe(video));
+	}
+
+	// Animación discreta del diagrama de flujo legacy
+	const flowRoot = document.querySelector<HTMLElement>('[data-dcs-flow]');
+	if (flowRoot && !reducedMotion && 'IntersectionObserver' in window) {
+		const dots = Array.from(flowRoot.querySelectorAll<HTMLElement>('[data-flow-dot]'));
+		const countEl = flowRoot.querySelector<HTMLElement>('[data-flow-count]');
+		let stepIndex = 0;
+		let intervalId: number | undefined;
+
+		const tickFlow = () => {
+			dots.forEach((dot, idx) => {
+				const active = idx <= stepIndex;
+				dot.classList.toggle('bg-accent-strong', active);
+				dot.classList.toggle('bg-border', !active);
+			});
+			if (countEl) {
+				const clicks = 8 + (stepIndex % 5);
+				countEl.textContent = String(clicks);
+			}
+			stepIndex = (stepIndex + 1) % dots.length;
+		};
+
+		const flowObserver = new IntersectionObserver(
+			(entries) => {
+				entries.forEach((entry) => {
+					if (entry.isIntersecting && intervalId === undefined) {
+						tickFlow();
+						intervalId = window.setInterval(tickFlow, 900);
+					} else if (!entry.isIntersecting && intervalId !== undefined) {
+						window.clearInterval(intervalId);
+						intervalId = undefined;
+					}
+				});
+			},
+			{ threshold: 0.35 },
+		);
+
+		flowObserver.observe(flowRoot);
+	}
+
+	// Micro-interacción del prototipo móvil
+	const mobileMock = document.querySelector<HTMLElement>('[data-mobile-mock]');
+	const quickCheckBtn = mobileMock?.querySelector<HTMLButtonElement>('[data-quick-check-btn]');
+	const counterEl = mobileMock?.querySelector<HTMLElement>('[data-mock-counter]');
+	if (mobileMock && quickCheckBtn && counterEl) {
+		const initialChecked = Number(mobileMock.dataset.initialChecked ?? '3');
+		const totalPax = Number(mobileMock.dataset.totalPax ?? '182');
+
+		quickCheckBtn.addEventListener('click', () => {
+			const isChecked = quickCheckBtn.dataset.checked === 'true';
+			const nextChecked = !isChecked;
+			quickCheckBtn.dataset.checked = nextChecked ? 'true' : 'false';
+			quickCheckBtn.textContent = nextChecked ? 'Checked ✓' : 'Quick Check';
+			quickCheckBtn.classList.toggle('bg-career', nextChecked);
+			quickCheckBtn.classList.toggle('bg-primary', !nextChecked);
+			counterEl.textContent = `${nextChecked ? initialChecked + 1 : initialChecked} / ${totalPax}`;
+		});
+	}
+</script>

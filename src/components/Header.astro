@@ -2,7 +2,7 @@
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const currentPath = Astro.url.pathname.replace(/\/$/, '');
 const isHome = currentPath === base || currentPath === '';
-const isProjects = currentPath === `${base}/proyectos`;
+const isProjects = currentPath === `${base}/proyectos` || currentPath.startsWith(`${base}/proyectos/`);
 
 const navigation = [
 	{ label: 'Proyectos', href: `${base}/proyectos`, active: isProjects },
@@ -11,7 +11,7 @@ const navigation = [
 ];
 ---
 
-<header class="border-border z-30 h-[88px] w-full border-b fixed left-0 top-0  bg-opacity-30 backdrop-blur-lg">
+<header class="border-border bg-background/85 z-30 h-[88px] w-full border-b fixed left-0 top-0 backdrop-blur-lg">
 	<div class="site-container grid h-full grid-cols-2 items-center lg:grid-cols-12">
 		<a
 			class="focus-ring col-span-1 flex w-fit items-center gap-3.5 rounded-sm"

@@ -82,6 +82,10 @@ const resolveVariant = (project: Project, index: number): ProjectVariant => {
 			min-height: 15rem;
 		}
 
+		.projects-bento[data-filtered='false'] .projects-bento__item--standard:nth-child(4):last-child {
+			grid-column: span 20;
+		}
+
 		.projects-bento[data-filtered='true'] {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}

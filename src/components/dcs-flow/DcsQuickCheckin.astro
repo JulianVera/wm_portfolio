@@ -1,0 +1,86 @@
+---
+import { dcsFlowData } from '../../data/dcs-flow';
+import DcsIcon from './DcsIcon.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { quickCheckin } = dcsFlowData;
+---
+
+<section class="bg-warm border-border border-t py-20 sm:py-24 lg:py-32" aria-labelledby="dcs-quick-title">
+	<div class="site-container">
+		<div class="border-border relative overflow-hidden rounded-[2rem] border bg-[#141218]">
+			<img
+				src={`${base}/${quickCheckin.sceneImage}`}
+				alt={quickCheckin.sceneAlt}
+				width="1024"
+				height="460"
+				loading="lazy"
+				decoding="async"
+				class="h-72 w-full object-cover opacity-80 sm:h-96 lg:h-[26rem]"
+			/>
+			<div class="absolute inset-0 bg-gradient-to-t from-[#141218] via-[#141218]/65 to-transparent"></div>
+			<header class="relative z-10 -mt-36 px-6 pb-8 sm:-mt-44 sm:px-10 sm:pb-12">
+				<p class="text-accent font-mono text-xs font-bold tracking-[0.16em] uppercase sm:text-sm">
+					Rediseño del flujo
+				</p>
+				<h2
+					id="dcs-quick-title"
+					class="mt-3 max-w-[24ch] text-[clamp(2rem,4.5vw,3.4rem)] leading-[1.02] font-extrabold tracking-[-0.055em] text-white"
+				>
+					{quickCheckin.title}
+				</h2>
+				<p class="mt-4 max-w-[65ch] text-base leading-relaxed text-white/85 sm:text-lg">
+					{quickCheckin.lead}
+				</p>
+			</header>
+		</div>
+
+		<div class="mt-8 grid grid-cols-1 gap-6 lg:mt-10 lg:grid-cols-2 lg:gap-8" aria-label="Comparativa entre KIU Check-in v1 y Quick Check-in">
+			{
+				quickCheckin.cards.map((card) => (
+					<article
+						class:list={[
+							'rounded-[1.75rem] border p-6 sm:p-8',
+							card.highlighted
+								? 'border-primary bg-primary text-white'
+								: 'border-border bg-white text-primary',
+						]}
+					>
+						<div class="flex items-center justify-between gap-4">
+							<h3 class="text-2xl font-extrabold tracking-[-0.04em] sm:text-3xl">{card.title}</h3>
+							<span
+								class:list={[
+									'rounded-full px-3 py-1 font-mono text-xs font-bold tracking-[0.08em] uppercase',
+									card.highlighted ? 'bg-career text-white' : 'bg-surface text-secondary',
+								]}
+							>
+								{card.highlighted ? 'Nueva arquitectura' : 'Versión previa'}
+							</span>
+						</div>
+
+						<ul class="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-3">
+							{card.metrics.map((metric) => (
+								<li
+									class:list={[
+										'rounded-2xl border p-4',
+										card.highlighted ? 'border-white/15 bg-white/5' : 'border-border bg-background',
+									]}
+								>
+									<span class:list={['inline-flex', card.highlighted ? 'text-accent' : 'text-accent-strong']}>
+										<DcsIcon name={metric.icon} size={20} />
+									</span>
+									<p class="mt-3 text-2xl leading-none font-extrabold tracking-[-0.04em] sm:text-[1.65rem]">
+										{metric.value}
+									</p>
+									<p class:list={['mt-1.5 text-xs font-medium sm:text-sm', card.highlighted ? 'text-white/75' : 'text-secondary']}>
+										{metric.label}
+									</p>
+								</li>
+							))}
+						</ul>
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>

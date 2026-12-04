@@ -1,4 +1,5 @@
 ---
+import type { ProjectStatus } from '../data/projects';
 import MediaPlaceholder from './MediaPlaceholder.astro';
 
 interface Metric {
@@ -14,6 +15,10 @@ interface Props {
 	metrics: Metric[];
 	tags?: string[];
 	expandable?: boolean;
+	backgroundImage?: string;
+	status?: ProjectStatus;
+	statusLabel?: string;
+	href?: string;
 }
 
 const {
@@ -24,12 +29,34 @@ const {
 	metrics,
 	tags = [],
 	expandable = false,
+	backgroundImage,
+	status = 'coming-soon',
+	statusLabel = 'Caso en preparación',
+	href,
 } = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const isPublished = status === 'published' && Boolean(href);
+const projectHref = href ? `${base}/${href.replace(/^\//, '')}` : undefined;
 ---
 
 <div class="grid grid-cols-1 gap-7 p-5 sm:p-7 md:grid-cols-12 md:gap-x-8 md:gap-y-6 xl:items-center">
 	<div class="md:col-span-4 md:row-span-2 xl:col-span-3 xl:row-span-1">
-		<MediaPlaceholder label={`Portada de ${title}`} />
+		{
+			isPublished && backgroundImage ? (
+				<div class="border-border overflow-hidden rounded-2xl border bg-[#141218]">
+					<img
+						src={`${base}/${backgroundImage}`}
+						alt={`Portada de ${title}`}
+						loading="lazy"
+						decoding="async"
+						class="aspect-[16/10] w-full object-cover"
+					/>
+				</div>
+			) : (
+				<MediaPlaceholder label={`Portada de ${title}`} />
+			)
+		}
 	</div>
 
 	<div class="md:col-span-8 xl:col-span-5">
@@ -70,9 +97,20 @@ const {
 						<path d="m6 9 6 6 6-6" />
 					</svg>
 				</span>
+			) : isPublished && projectHref ? (
+				<a
+					href={projectHref}
+					class="focus-ring bg-primary text-white flex min-h-12 w-full items-center justify-between gap-4 rounded-xl px-5 text-sm font-bold transition-colors hover:bg-black"
+				>
+					<span>Ver caso</span>
+					<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+						<path d="M7 17 17 7" />
+						<path d="M8 7h9v9" />
+					</svg>
+				</a>
 			) : (
 				<span class="border-border text-secondary flex min-h-12 w-full items-center rounded-xl border border-dashed px-5 text-sm font-semibold">
-					Caso en preparación
+					{statusLabel}
 				</span>
 			)
 		}

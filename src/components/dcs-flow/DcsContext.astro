@@ -1,0 +1,100 @@
+---
+import { dcsFlowData } from '../../data/dcs-flow';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { context } = dcsFlowData;
+---
+
+<section id="dcs-caso" class="bg-background scroll-mt-24 py-20 sm:py-24 lg:py-32" aria-labelledby="dcs-ctx-title">
+	<div class="site-container">
+		<header class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+			<div class="lg:col-span-6">
+				<p class="text-accent-strong font-mono text-xs font-bold tracking-[0.16em] uppercase sm:text-sm">
+					Contexto operativo
+				</p>
+				<h2
+					id="dcs-ctx-title"
+					class="text-primary mt-3 text-[clamp(2.35rem,5vw,4rem)] leading-[0.98] font-extrabold tracking-[-0.055em]"
+				>
+					{context.title}
+				</h2>
+			</div>
+			<div class="space-y-4 lg:col-span-6">
+				<p class="text-primary text-lg leading-relaxed font-medium sm:text-xl">
+					{context.lead}
+				</p>
+				<p class="text-secondary text-base leading-relaxed">
+					{context.constraint}
+				</p>
+			</div>
+		</header>
+
+		<div class="mt-12 grid grid-cols-1 gap-6 lg:mt-16 lg:grid-cols-2 lg:gap-8" aria-label="Escenario operativo de referencia">
+			{
+				context.cards.map((card) => (
+					<article class="border-border flex flex-col justify-between overflow-hidden rounded-[1.75rem] border bg-white p-6 sm:p-8">
+						<div>
+							<div class="flex items-center justify-between gap-4">
+								<h3 class="text-primary text-2xl font-extrabold tracking-[-0.04em] sm:text-3xl">
+									{card.title}
+								</h3>
+								<span class="bg-warm text-accent-strong rounded-full px-3 py-1 font-mono text-xs font-bold tracking-[0.08em] uppercase">
+									Operación crítica
+								</span>
+							</div>
+
+							<ul class="border-border mt-6 grid grid-cols-3 gap-4 border-y py-5">
+								{card.metrics.map((metric) => (
+									<li class="flex flex-col gap-1.5">
+										<img
+											src={`${base}/${metric.icon}`}
+											alt=""
+											width="32"
+											height="32"
+											class="h-7 w-7 opacity-80"
+											loading="lazy"
+											decoding="async"
+										/>
+										<span class="text-primary mt-1 text-xl leading-none font-extrabold tracking-[-0.04em] sm:text-2xl">
+											{metric.value}
+										</span>
+										<span class="text-secondary text-xs leading-snug font-medium sm:text-sm">
+											{metric.label}
+										</span>
+									</li>
+								))}
+							</ul>
+						</div>
+
+						<figure class="border-border/80 mt-6 overflow-hidden rounded-2xl border bg-[#141218]">
+							<video
+								class="aspect-video w-full object-cover"
+								width="1280"
+								height="720"
+								data-deferred-video
+								data-autoplay
+								muted
+								loop
+								playsinline
+								preload="none"
+								poster={`${base}/${card.poster}`}
+								disablepictureinpicture
+								aria-label={card.ariaLabel}
+							>
+								<source data-src={`${base}/${card.video}`} type="video/mp4" />
+							</video>
+						</figure>
+					</article>
+				))
+			}
+		</div>
+
+		<div class="border-border bg-warm/60 mt-10 grid grid-cols-1 gap-4 rounded-2xl border p-6 sm:p-8 md:grid-cols-2 md:gap-8">
+			{
+				context.closingNotes.map((note) => (
+					<p class="text-primary text-base leading-relaxed font-medium sm:text-lg">{note}</p>
+				))
+			}
+		</div>
+	</div>
+</section>
