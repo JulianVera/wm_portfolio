@@ -10,6 +10,8 @@ const {
 	title = 'Walter Martínez — Product Designer',
 	description = 'Portfolio de Walter Martínez, Product Designer especializado en discovery, design systems e IA generativa.',
 } = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <!doctype html>
@@ -20,7 +22,7 @@ const {
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="theme-color" content="#FAF8F5" />
 		<meta name="generator" content={Astro.generator} />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
 		<title>{title}</title>
 	</head>
 	<body class="bg-background font-sans text-primary antialiased">

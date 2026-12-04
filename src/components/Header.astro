@@ -4,6 +4,8 @@ const navigation = [
 	{ label: 'Recorrido', href: '#recorrido' },
 	{ label: 'Contacto', href: '#contacto' },
 ];
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <header class="border-border bg-background relative z-30 h-[88px] border-b">
@@ -14,7 +16,7 @@ const navigation = [
 			aria-label="Walter Martínez, volver al inicio"
 		>
 			<img
-				src="/images/wm-logo.svg"
+				src={`${base}/images/wm-logo.svg`}
 				alt=""
 				width="246"
 				height="78"
