@@ -1,41 +1,7 @@
 ---
 import MediaPlaceholder from './MediaPlaceholder.astro';
 import ProjectOverview from './ProjectOverview.astro';
-
-const projects = [
-	{
-		id: 'kiu-booking-title',
-		title: 'KIU Booking & E-commerce',
-		category: 'B2B/B2C · Travel Tech & IA',
-		description: 'Reducción de fricción en flujos transaccionales globales mediante analítica comportamental y síntesis con IA.',
-		metrics: [
-			{ value: '−34%', label: 'Rage clicks' },
-			{ value: '+18%', label: 'Conversión' },
-		],
-	},
-	{
-		id: 'aa2000-title',
-		title: 'AA2000: Fast Pass & Delivery Point',
-		category: 'Phygital · Field Research',
-		description: 'Co-creación de productos digitales híbridos para terminales aeroportuarias mediante observación en campo y pruebas de usabilidad.',
-		metrics: [
-			{ value: '−62%', label: 'Tiempo de fila' },
-			{ value: '+41%', label: 'Uso del servicio' },
-		],
-		tags: ['Product Design', 'Service Design', 'Research'],
-		expandable: true,
-	},
-	{
-		id: 'kiu-design-system-title',
-		title: 'KIU Design System Multi-Vertical',
-		category: 'Design Ops · Escalabilidad',
-		description: 'Arquitectura de componentes y jerarquía visual unificada para verticales de Booking, Payments y Cargo en células ágiles.',
-		metrics: [
-			{ value: '−48%', label: 'Tiempo de diseño' },
-			{ value: '+3×', label: 'Entrega de features' },
-		],
-	},
-];
+import { projects } from '../data/projects';
 
 const aa2000Stages = [
 	{

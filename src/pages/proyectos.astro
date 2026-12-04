@@ -1,0 +1,22 @@
+---
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import ProjectFilters from '../components/ProjectFilters.astro';
+import ProjectsGrid from '../components/ProjectsGrid.astro';
+import ProjectsHero from '../components/ProjectsHero.astro';
+import { projectCategories, projects } from '../data/projects';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+	title="Proyectos — Walter Martínez"
+	description="Casos reales de diseño de productos digitales con impacto en negocio, operación y experiencia."
+>
+	<Header />
+	<main id="main-content">
+		<ProjectsHero />
+		<ProjectFilters categories={projectCategories} />
+		<ProjectsGrid projects={projects} />
+	</main>
+	<Footer />
+</BaseLayout>

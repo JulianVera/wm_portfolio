@@ -1,0 +1,51 @@
+---
+interface Props {
+	categories: string[];
+}
+
+const { categories } = Astro.props;
+---
+
+{
+	categories.length > 1 && (
+		<section class="pb-6 sm:pb-8" aria-label="Filtros de proyectos">
+			<div class="site-container">
+				<div
+					class="project-filters flex flex-nowrap gap-2.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
+					role="group"
+					aria-label="Filtrar proyectos por categoría"
+				>
+					{categories.map((category, index) => {
+						const isActive = index === 0;
+						return (
+							<button
+								type="button"
+								class:list={[
+									'focus-ring shrink-0 cursor-pointer rounded-full border px-4 py-2 text-sm font-semibold transition-colors duration-200',
+									isActive
+										? 'border-primary bg-primary text-white'
+										: 'border-border text-primary hover:border-primary/40 bg-white/70 hover:bg-white',
+								]}
+								data-project-filter={category}
+								aria-pressed={isActive ? 'true' : 'false'}
+							>
+								{category}
+							</button>
+						);
+					})}
+				</div>
+				<p class="sr-only" role="status" aria-live="polite" data-filter-status></p>
+			</div>
+		</section>
+	)
+}
+
+<style>
+	.project-filters {
+		scrollbar-width: none;
+	}
+
+	.project-filters::-webkit-scrollbar {
+		display: none;
+	}
+</style>

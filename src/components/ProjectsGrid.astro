@@ -1,0 +1,139 @@
+---
+import type { Project, ProjectVariant } from '../data/projects';
+import ProjectCard from './ProjectCard.astro';
+
+interface Props {
+	projects: Project[];
+}
+
+const { projects } = Astro.props;
+
+const resolveVariant = (project: Project, index: number): ProjectVariant => {
+	if (index === 0 || project.featured) return 'featured';
+	if (index <= 2) return 'horizontal';
+	return 'standard';
+};
+---
+
+<section class="pb-20 sm:pb-24 lg:pb-28" aria-labelledby="projects-gallery-title">
+	<div class="site-container">
+		<h2 id="projects-gallery-title" class="sr-only">Galería de casos de estudio</h2>
+
+		<div class="projects-bento" data-projects-grid data-filtered="false">
+			{
+				projects.map((project, index) => {
+					const variant = resolveVariant(project, index);
+					return (
+						<div class:list={['projects-bento__item', `projects-bento__item--${variant}`]} data-grid-item>
+							<ProjectCard project={project} variant={variant} />
+						</div>
+					);
+				})
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	.projects-bento {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1.25rem;
+	}
+
+	.projects-bento__item[hidden] {
+		display: none;
+	}
+
+	@media (min-width: 48rem) {
+		.projects-bento {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 1.5rem;
+		}
+
+		.projects-bento__item--featured {
+			grid-column: span 2;
+		}
+
+		.projects-bento[data-filtered='true'] .projects-bento__item--featured {
+			grid-column: span 1;
+		}
+	}
+
+	@media (min-width: 64rem) {
+		.projects-bento {
+			grid-template-columns: repeat(20, minmax(0, 1fr));
+			gap: 1.5rem;
+		}
+
+		.projects-bento__item--featured {
+			grid-column: span 11;
+			grid-row: span 2;
+			min-height: 31rem;
+		}
+
+		.projects-bento__item--horizontal {
+			grid-column: span 9;
+			min-height: 14.75rem;
+		}
+
+		.projects-bento__item--standard {
+			grid-column: span 10;
+			min-height: 15rem;
+		}
+
+		.projects-bento[data-filtered='true'] {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.projects-bento[data-filtered='true'] .projects-bento__item {
+			grid-column: span 1;
+			grid-row: auto;
+			min-height: 17rem;
+		}
+	}
+</style>
+
+<script>
+	const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-project-filter]');
+	const grid = document.querySelector<HTMLElement>('[data-projects-grid]');
+	const gridItems = document.querySelectorAll<HTMLElement>('[data-grid-item]');
+	const status = document.querySelector<HTMLElement>('[data-filter-status]');
+
+	const activeClasses = ['border-primary', 'bg-primary', 'text-white'];
+	const inactiveClasses = ['border-border', 'text-primary', 'bg-white/70', 'hover:border-primary/40', 'hover:bg-white'];
+
+	if (filterButtons.length > 0 && grid && gridItems.length > 0) {
+		filterButtons.forEach((button) => {
+			button.addEventListener('click', () => {
+				const selected = button.dataset.projectFilter ?? 'Todos';
+				const isAll = selected === 'Todos';
+
+				filterButtons.forEach((btn) => {
+					const isCurrent = btn === button;
+					btn.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+					activeClasses.forEach((cls) => btn.classList.toggle(cls, isCurrent));
+					inactiveClasses.forEach((cls) => btn.classList.toggle(cls, !isCurrent));
+				});
+
+				let visibleCount = 0;
+				gridItems.forEach((item) => {
+					const card = item.querySelector<HTMLElement>('[data-project-card]');
+					const category = card?.dataset.category ?? '';
+					const matches = isAll || category === selected;
+					item.hidden = !matches;
+					if (matches) visibleCount += 1;
+				});
+
+				grid.dataset.filtered = isAll ? 'false' : 'true';
+
+				if (status) {
+					status.textContent =
+						visibleCount === 1
+							? `Mostrando 1 proyecto en ${selected}.`
+							: `Mostrando ${visibleCount} proyectos en ${selected}.`;
+				}
+			});
+		});
+	}
+</script>
