@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AcademicBackground from '../components/AcademicBackground.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Methodology from '../components/Methodology.astro';
+import ProfessionalApproach from '../components/ProfessionalApproach.astro';
+import ProfessionalJourney from '../components/ProfessionalJourney.astro';
+import SelectedProjects from '../components/SelectedProjects.astro';
+---
+
+<BaseLayout>
+	<Header />
+	<main id="main-content">
+		<Hero />
+		<ProfessionalApproach />
+		<SelectedProjects />
+		<ProfessionalJourney />
+		<AcademicBackground />
+		<Methodology />
+		<Contact />
+	</main>
+	<Footer />
+</BaseLayout>

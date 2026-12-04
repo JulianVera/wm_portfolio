@@ -1,0 +1,80 @@
+---
+import MediaPlaceholder from './MediaPlaceholder.astro';
+
+interface Metric {
+	value: string;
+	label: string;
+}
+
+interface Props {
+	id: string;
+	title: string;
+	category: string;
+	description: string;
+	metrics: Metric[];
+	tags?: string[];
+	expandable?: boolean;
+}
+
+const {
+	id,
+	title,
+	category,
+	description,
+	metrics,
+	tags = [],
+	expandable = false,
+} = Astro.props;
+---
+
+<div class="grid grid-cols-1 gap-7 p-5 sm:p-7 md:grid-cols-12 md:gap-x-8 md:gap-y-6 xl:items-center">
+	<div class="md:col-span-4 md:row-span-2 xl:col-span-3 xl:row-span-1">
+		<MediaPlaceholder label={`Portada de ${title}`} />
+	</div>
+
+	<div class="md:col-span-8 xl:col-span-5">
+		<p class="text-secondary font-mono text-sm leading-relaxed font-semibold tracking-[0.08em] uppercase">{category}</p>
+		<h3 id={id} class="text-primary mt-3 text-[clamp(1.7rem,3vw,2.35rem)] leading-[1.05] font-extrabold tracking-[-0.045em]">
+			{title}
+		</h3>
+		<p class="text-secondary mt-4 max-w-[62ch] text-base leading-relaxed">{description}</p>
+		{
+			tags.length > 0 && (
+				<ul class="mt-5 flex flex-wrap gap-2" aria-label="Disciplinas del proyecto">
+					{tags.map((tag) => (
+						<li class="border-border text-secondary rounded-full border px-3 py-1.5 text-sm font-semibold">{tag}</li>
+					))}
+				</ul>
+			)
+		}
+	</div>
+
+	<dl class="border-border grid grid-cols-2 gap-5 border-t pt-6 md:col-start-5 md:col-span-4 xl:col-start-9 xl:col-span-2 xl:grid-cols-1 xl:border-t-0 xl:border-l xl:pt-0 xl:pl-8">
+		{
+			metrics.map((metric) => (
+				<div>
+					<dd class="text-primary text-[clamp(1.75rem,3vw,2.5rem)] leading-none font-extrabold tracking-[-0.05em]">{metric.value}</dd>
+					<dt class="text-secondary mt-2 font-mono text-sm leading-snug">{metric.label}</dt>
+				</div>
+			))
+		}
+	</dl>
+
+	<div class="md:col-start-9 md:col-span-4 xl:col-start-11 xl:col-span-2">
+		{
+			expandable ? (
+				<span class="project-action border-primary text-primary flex min-h-12 w-full items-center justify-between gap-4 rounded-xl border px-5 text-sm font-bold">
+					<span class="project-action__open">Explorar caso</span>
+					<span class="project-action__close">Cerrar caso</span>
+					<svg class="project-action__icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+						<path d="m6 9 6 6 6-6" />
+					</svg>
+				</span>
+			) : (
+				<span class="border-border text-secondary flex min-h-12 w-full items-center rounded-xl border border-dashed px-5 text-sm font-semibold">
+					Caso en preparación
+				</span>
+			)
+		}
+	</div>
+</div>

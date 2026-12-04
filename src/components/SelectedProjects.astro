@@ -1,0 +1,147 @@
+---
+import MediaPlaceholder from './MediaPlaceholder.astro';
+import ProjectOverview from './ProjectOverview.astro';
+
+const projects = [
+	{
+		id: 'kiu-booking-title',
+		title: 'KIU Booking & E-commerce',
+		category: 'B2B/B2C · Travel Tech & IA',
+		description: 'Reducción de fricción en flujos transaccionales globales mediante analítica comportamental y síntesis con IA.',
+		metrics: [
+			{ value: '−34%', label: 'Rage clicks' },
+			{ value: '+18%', label: 'Conversión' },
+		],
+	},
+	{
+		id: 'aa2000-title',
+		title: 'AA2000: Fast Pass & Delivery Point',
+		category: 'Phygital · Field Research',
+		description: 'Co-creación de productos digitales híbridos para terminales aeroportuarias mediante observación en campo y pruebas de usabilidad.',
+		metrics: [
+			{ value: '−62%', label: 'Tiempo de fila' },
+			{ value: '+41%', label: 'Uso del servicio' },
+		],
+		tags: ['Product Design', 'Service Design', 'Research'],
+		expandable: true,
+	},
+	{
+		id: 'kiu-design-system-title',
+		title: 'KIU Design System Multi-Vertical',
+		category: 'Design Ops · Escalabilidad',
+		description: 'Arquitectura de componentes y jerarquía visual unificada para verticales de Booking, Payments y Cargo en células ágiles.',
+		metrics: [
+			{ value: '−48%', label: 'Tiempo de diseño' },
+			{ value: '+3×', label: 'Entrega de features' },
+		],
+	},
+];
+
+const aa2000Stages = [
+	{
+		title: 'Contexto',
+		text: 'Altos tiempos de fila y presión operativa en la terminal.',
+	},
+	{
+		title: 'Hallazgo',
+		text: 'La mayor fricción estaba en la validación y el control en el acceso.',
+	},
+	{
+		title: 'Solución',
+		text: 'Un flujo phygital que permite validar, acceder y gestionar entregas de forma ágil.',
+	},
+	{
+		title: 'Resultado',
+		text: 'Menos espera, mayor adopción y una experiencia más fluida.',
+	},
+];
+---
+
+<section id="proyectos" class="bg-surface border-border border-t py-20 sm:py-24 lg:py-32" aria-labelledby="projects-title">
+	<div class="site-container">
+		<header class="border-primary/60 grid grid-cols-1 gap-8 border-b pb-10 lg:grid-cols-12 lg:items-end lg:pb-12">
+			<div class="lg:col-span-8">
+				<p class="text-accent-strong font-mono text-sm font-bold tracking-[0.16em] uppercase">Portfolio</p>
+				<h2 id="projects-title" class="text-primary mt-4 text-[clamp(3rem,7vw,5.5rem)] leading-[0.92] font-extrabold tracking-[-0.07em]">
+					Proyectos seleccionados
+				</h2>
+			</div>
+			<p class="text-secondary max-w-[43ch] text-lg leading-relaxed lg:col-span-4 lg:justify-self-end">
+				Diseño de productos digitales con impacto real en negocio, operación y experiencia de usuario.
+			</p>
+		</header>
+
+		<div class="mt-10 flex flex-col gap-6 lg:mt-12">
+			{
+				projects.map((project) =>
+					project.expandable ? (
+						<details class="project-case border-border bg-background overflow-hidden rounded-[2rem] border" open>
+							<summary class="focus-ring list-none cursor-pointer rounded-[2rem]" aria-labelledby={project.id}>
+								<ProjectOverview {...project} />
+							</summary>
+
+							<div class="border-border border-t px-5 pt-8 pb-6 sm:px-7 sm:pt-10 sm:pb-7">
+								<ol class="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-2 xl:grid-cols-4">
+									{aa2000Stages.map((stage, index) => (
+										<li class="bg-white p-5 sm:p-6">
+											<p class="text-primary text-xl font-extrabold tracking-[-0.035em]">
+												<span class="text-accent-strong mr-2 font-mono text-sm">0{index + 1}</span>
+												{stage.title}
+											</p>
+											<div class="mt-5">
+												<MediaPlaceholder label={`Imagen de ${stage.title.toLowerCase()}`} compact />
+											</div>
+											<p class="text-secondary mt-5 text-base leading-relaxed">{stage.text}</p>
+										</li>
+									))}
+								</ol>
+
+								<footer class="border-border mt-7 flex flex-col gap-5 border-t pt-6 sm:flex-row sm:items-center sm:justify-between">
+									<div>
+										<p class="text-primary text-xl font-extrabold">AA2000</p>
+										<p class="text-secondary font-mono text-xs tracking-[0.08em] uppercase">Gestión aeroportuaria</p>
+									</div>
+									<button type="button" class="border-border text-secondary min-h-12 cursor-not-allowed rounded-xl border px-5 text-sm font-semibold opacity-70" disabled>
+										Caso completo en preparación
+									</button>
+								</footer>
+							</div>
+						</details>
+					) : (
+						<article class="border-border bg-background overflow-hidden rounded-[2rem] border" aria-labelledby={project.id}>
+							<ProjectOverview {...project} />
+						</article>
+					),
+				)
+			}
+		</div>
+	</div>
+</section>
+
+<style is:global>
+	.project-case summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.project-action__close {
+		display: none;
+	}
+
+	.project-case[open] .project-action__open {
+		display: none;
+	}
+
+	.project-case[open] .project-action__close {
+		display: inline;
+	}
+
+	.project-case[open] .project-action__icon {
+		transform: rotate(180deg);
+	}
+
+	.project-case summary:hover .project-action,
+	.project-case summary:focus-visible .project-action {
+		background: var(--text-primary);
+		color: var(--white);
+	}
+</style>

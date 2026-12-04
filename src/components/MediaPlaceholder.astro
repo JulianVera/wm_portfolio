@@ -1,0 +1,51 @@
+---
+interface Props {
+	label: string;
+	compact?: boolean;
+}
+
+const { label, compact = false } = Astro.props;
+---
+
+<div
+	class:list={[
+		'media-placeholder border-border relative isolate flex w-full items-end overflow-hidden rounded-2xl border',
+		compact ? 'aspect-[4/3]' : 'aspect-[16/10]',
+	]}
+	role="img"
+	aria-label={`Imagen pendiente: ${label}`}
+>
+	<div class="relative z-10 flex w-full items-center justify-between gap-4 p-4 sm:p-5">
+		<span class="text-primary text-sm font-semibold">{label}</span>
+		<span class="text-secondary font-mono text-[0.68rem] tracking-[0.12em] uppercase">Imagen pendiente</span>
+	</div>
+</div>
+
+<style>
+	.media-placeholder {
+		background:
+			linear-gradient(135deg, rgba(198, 154, 114, 0.22), rgba(255, 255, 255, 0.16) 44%, rgba(23, 23, 23, 0.07)),
+			#ebe7e3;
+	}
+
+	.media-placeholder::before {
+		position: absolute;
+		inset: 0;
+		background-image:
+			linear-gradient(rgba(23, 23, 23, 0.07) 1px, transparent 1px),
+			linear-gradient(90deg, rgba(23, 23, 23, 0.07) 1px, transparent 1px);
+		background-size: 2rem 2rem;
+		content: '';
+		mask-image: linear-gradient(to bottom right, black, transparent 78%);
+	}
+
+	.media-placeholder::after {
+		position: absolute;
+		inset: auto -8% 31% auto;
+		width: 62%;
+		aspect-ratio: 1;
+		border: 1px solid rgba(23, 23, 23, 0.16);
+		border-radius: 50%;
+		content: '';
+	}
+</style>

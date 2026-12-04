@@ -1,0 +1,48 @@
+---
+import MediaPlaceholder from './MediaPlaceholder.astro';
+
+const credentials = [
+	{
+		title: 'Diseñador Gráfico (UBA)',
+		mediaLabel: 'UBA',
+	},
+	{
+		title: 'Especialización en HCI (UNLP, en curso)',
+		mediaLabel: 'UNLP',
+	},
+	{
+		title: 'Diplomatura en User Research (UB)',
+		mediaLabel: 'UB',
+	},
+	{
+		title: 'Diplomatura en Diseño Centrado en las Personas (UNSAM)',
+		mediaLabel: 'UNSAM',
+	},
+];
+---
+
+<section id="formacion" class="border-border bg-background border-t py-20 sm:py-24 lg:py-28" aria-labelledby="education-title">
+	<div class="site-container">
+		<header>
+			<h2
+				id="education-title"
+				class="text-primary text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.02] font-extrabold tracking-[-0.055em]"
+			>
+				Formación académica
+			</h2>
+		</header>
+
+		<ul class="mt-10 grid grid-cols-1 gap-6 sm:mt-12 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-7" aria-label="Títulos y diplomaturas">
+			{
+				credentials.map((item) => (
+					<li class="flex flex-col">
+						<MediaPlaceholder label={item.mediaLabel} compact />
+						<p class="text-primary mt-4 text-base leading-snug font-semibold sm:text-lg">
+							{item.title}
+						</p>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
